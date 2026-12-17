@@ -132,6 +132,7 @@ class Config:
     github: str
     email_domain: str
     default_profile: str
+    website_label: str = ""  # the website link's text; the address when empty
 
 
 SECTIONS = ("experience", "skills", "projects", "education", "languages")

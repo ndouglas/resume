@@ -266,3 +266,20 @@ def test_bullet_alt_is_optional_and_loaded(tmp_path):
     bullets = {b.id: b for b in content.employers[0].roles[0].bullets}
     assert bullets["a"].alt == "line-one"
     assert bullets["b"].alt == ""
+
+
+def test_website_label_defaults_to_the_address(tmp_path):
+    cfg = tmp_path / "resume.yaml"
+    cfg.write_text("""
+name: N
+phone: "1"
+phone_plain: "1"
+website: example.net
+linkedin: x
+github: x
+email_domain: example.net
+default_profile: p
+""")
+    assert load_config(cfg).website_label == "example.net"
+    cfg.write_text(cfg.read_text() + "website_label: Example Labs\n")
+    assert load_config(cfg).website_label == "Example Labs"

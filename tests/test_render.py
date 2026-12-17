@@ -144,3 +144,13 @@ def test_escapes_content(tmp_root):
         sections: [experience]
     """)
     assert r"Cut CI by 60\% \& more" in out
+
+
+def test_website_link_shows_its_label(tmp_root):
+    out = _render(tmp_root, """
+        name: p
+        summary: commercial
+        email: auto
+        sections: [experience]
+    """)
+    assert r"\href{https://bottomuplabs.ai}{\faGlobe\hspace{0.35em}\underline{Bottom-Up Labs}}" in out

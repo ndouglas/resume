@@ -260,4 +260,5 @@ def load_config(path: Path) -> Config:
         raise ContentError(f"resume.yaml: missing {', '.join(missing)}")
     return Config(**{k: str(raw[k]) for k in
                      ("name", "phone", "phone_plain", "website", "linkedin", "github",
-                      "email_domain", "default_profile")})
+                      "email_domain", "default_profile")},
+                  website_label=str(raw.get("website_label", raw["website"])))

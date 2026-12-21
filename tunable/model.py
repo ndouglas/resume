@@ -108,6 +108,24 @@ class Caps:
 
 
 @dataclass(frozen=True)
+class TimelineSpec:
+    """A profile's ask for timeline entries: any shared tag, newest first, cut at cap."""
+    tags: tuple[str, ...]
+    cap: int
+
+
+@dataclass(frozen=True)
+class TimelineItem:
+    """One bottomuplabs.ai timeline entry as the résumé sees it. Descriptions are left behind."""
+    id: str
+    date: str  # "YYYY" or "YYYY-MM", as precise as the entry states it (days are not shown)
+    title: str
+    href: str | None
+    tags: tuple[str, ...]
+    sort_key: tuple[int, int, int]  # (year, month or 0, day or 0)
+
+
+@dataclass(frozen=True)
 class Profile:
     name: str
     summary: str
@@ -120,6 +138,7 @@ class Profile:
     include: tuple[str, ...]
     exclude: tuple[str, ...]
     require: tuple[Require, ...]
+    timeline: TimelineSpec | None = None  # None: no `record` section
 
 
 @dataclass(frozen=True)
@@ -135,4 +154,8 @@ class Config:
     website_label: str = ""  # the website link's text; the address when empty
 
 
-SECTIONS = ("experience", "skills", "projects", "education", "languages")
+SECTIONS = ("experience", "skills", "projects", "education", "languages", "record")
+
+# The site's timeline tags (bottomuplabs.ai, packages/ui/src/timeline/schema.ts),
+# not content/tags.yaml: timeline entries and profile timeline specs use these.
+TIMELINE_TAGS = ("ai-safety", "day-job", "infra", "learning", "research")

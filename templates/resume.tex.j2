@@ -207,6 +207,17 @@
     \resumeListicleEnd
   \resumeSubHeadingListEnd
 
+\BLOCK{elif section == "record" and sel.timeline}
+%-----------RECORD-----------
+\section{Record}
+  \resumeSubHeadingListStart
+    \resumeListicleStart
+\BLOCK{for t in sel.timeline}
+      \resumeListicleItem{\VAR{t.date|date}}{\BLOCK{if t.href}\href{\VAR{t.href|url}}{\VAR{t.title|tex}}\BLOCK{else}\VAR{t.title|tex}\BLOCK{endif}} \\
+\BLOCK{endfor}
+    \resumeListicleEnd
+  \resumeSubHeadingListEnd
+
 \BLOCK{endif}
 \BLOCK{endfor}
 

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "fixture-private-note",
+      "date": { "year": 2026, "month": 12 },
+      "kind": "writing",
+      "title": "Fixture private entry",
+      "description": "FIXTURE-PRIVATE-DESCRIPTION never reaches the résumé.",
+      "author": "Claude",
+      "source": [{ "name": "fixture" }],
+      "tags": ["ai-safety"],
+      "visibility": "private"
+    }
+  ]
+}

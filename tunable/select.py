@@ -10,11 +10,13 @@ item disappeared may be an include or require elsewhere in the same role.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from tunable.model import (
-    Bullet, Content, Education, Employer, Language, Profile, Project, Role, SkillGroup,
+    Bullet, Content, Education, Employer, Language, Profile, Project, Role, SkillGroup, TimelineItem,
 )
+from tunable.timeline import pick_timeline
 
 
 @dataclass(frozen=True)
@@ -40,6 +42,7 @@ class Selection:
     skills: tuple[SkillGroup, ...]
     education: tuple[Education, ...]
     languages: tuple[Language, ...]
+    timeline: tuple[TimelineItem, ...] = ()
 
 
 def _shared(item, profile: Profile) -> int:
@@ -105,7 +108,8 @@ def _role_cap(profile: Profile, role_id: str) -> int | None:
     return profile.caps.roles.get(role_id, profile.caps.default)
 
 
-def select(content: Content, profile: Profile) -> Selection:
+def select(content: Content, profile: Profile, timeline: Sequence[TimelineItem] = ()) -> Selection:
+    """`timeline` is every loaded timeline entry; the profile's spec picks from it."""
     wants = set(profile.sections)
     employers: list[SelectedEmployer] = []
     if "experience" in wants:
@@ -132,6 +136,10 @@ def select(content: Content, profile: Profile) -> Selection:
     education = tuple(x for x in content.education if _matches(x, profile)) if "education" in wants else ()
     languages = tuple(x for x in content.languages if _matches(x, profile)) if "languages" in wants else ()
 
+    picked: tuple[TimelineItem, ...] = ()
+    if "record" in wants and profile.timeline is not None:
+        picked = tuple(pick_timeline(list(timeline), profile.timeline))
+
     return Selection(
         summary=content.summaries[profile.summary],
         clearance=content.clearance if profile.clearance_line else None,
@@ -142,6 +150,7 @@ def select(content: Content, profile: Profile) -> Selection:
         skills=skills,
         education=education,
         languages=languages,
+        timeline=picked,
     )
 
 
@@ -165,4 +174,5 @@ def all_text(sel: Selection) -> list[str]:
         out += [x.institution, x.location, x.degree]
     for x in sel.languages:
         out += [x.name, x.level]
+    out += [t.title for t in sel.timeline]
     return out

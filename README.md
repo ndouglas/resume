@@ -43,6 +43,32 @@ of the same line (say, one emphasizing security, one emphasizing testing);
 a profile renders only the best-ranked form, so tags decide which reading a
 given job sees. To force the other form, `include` it.
 
+## Timeline entries
+
+A profile can add a `record` section listing entries from the
+bottomuplabs.ai timeline: date, title and link only, never the entry's
+description. It asks for them by the site's tags (`ai-safety`, `day-job`,
+`infra`, `learning`, `research`; not `content/tags.yaml`), and takes the
+newest entries sharing any of them, up to `cap`:
+
+    sections: [experience, record, projects]
+    timeline: {tags: [ai-safety, research], cap: 5}
+
+- `tunable/timeline.py` reads the site's `{ "entries": [...] }` files and
+  picks by tag; the `record` block in `templates/resume.tex.j2` renders them.
+- `--timeline PATH` names an entries file and may repeat. A profile with a
+  `record` section fails without one.
+- Entries marked `"visibility": "private"` are refused unless `--private` is
+  given. A private build makes one profile and writes it only under
+  `build/private/` (git-ignored), never `dist/`.
+
+Public builds use only `https://bottomuplabs.ai/timeline.json`; add a fetch
+step to the workflow when a public profile first turns the section on. No
+profile does yet.
+
+    curl -sSfo build/timeline.json https://bottomuplabs.ai/timeline.json
+    python build.py --profile ai-safety --timeline build/timeline.json
+
 ## The game
 
 `game/` is Error Budget, a small roguelike built from this content and

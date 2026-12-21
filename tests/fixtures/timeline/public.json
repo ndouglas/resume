@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "id": "fixture-old-course",
+      "date": { "year": 2019 },
+      "kind": "course",
+      "title": "Fixture course, year only",
+      "description": "FIXTURE-DESCRIPTION-ONE never reaches the résumé.",
+      "author": "Claude",
+      "source": [{ "name": "fixture" }],
+      "tags": ["learning", "ai-safety"]
+    },
+    {
+      "id": "fixture-infra-tool",
+      "date": { "year": 2024, "month": 3 },
+      "end": { "year": 2024, "month": 5 },
+      "kind": "tool",
+      "title": "Fixture infra tool",
+      "description": "FIXTURE-DESCRIPTION-TWO never reaches the résumé.",
+      "author": "Claude",
+      "source": [{ "name": "fixture" }],
+      "tags": ["infra"]
+    },
+    {
+      "id": "fixture-sprint-a",
+      "date": { "year": 2026, "month": 5, "day": 2 },
+      "kind": "project",
+      "title": "Fixture sprint A & friends",
+      "href": "https://example.com/sprint-a",
+      "description": "FIXTURE-DESCRIPTION-THREE never reaches the résumé.",
+      "author": "Claude",
+      "source": [{ "name": "fixture" }],
+      "tags": ["ai-safety", "research"]
+    },
+    {
+      "id": "fixture-sprint-b",
+      "date": { "year": 2026, "month": 11, "day": 15 },
+      "kind": "project",
+      "title": "Fixture sprint B",
+      "description": "FIXTURE-DESCRIPTION-FOUR never reaches the résumé.",
+      "author": "Claude",
+      "source": [{ "name": "fixture" }],
+      "tags": ["research"]
+    }
+  ]
+}

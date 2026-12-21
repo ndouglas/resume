@@ -12,8 +12,8 @@ from pathlib import Path
 import yaml
 
 from tunable.model import (
-    SECTIONS, Bullet, Caps, Config, Content, Education, Employer, Language,
-    Profile, Project, Require, Role, SkillGroup, SkillItem,
+    SECTIONS, TIMELINE_TAGS, Bullet, Caps, Config, Content, Education, Employer, Language,
+    Profile, Project, Require, Role, SkillGroup, SkillItem, TimelineSpec,
 )
 
 DATE_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -165,6 +165,32 @@ def load_content(root: Path) -> Content:
                    tuple(groups), tuple(education), tuple(languages))
 
 
+def _timeline_spec(raw, where: str, sections: tuple[str, ...], errors: _Errors) -> TimelineSpec | None:
+    """A profile's optional `timeline: {tags: [...], cap: N}`. Its tags are the
+    site's timeline tags, not content/tags.yaml."""
+    if raw is None:
+        if "record" in sections:
+            errors.add(f"{where}: the 'record' section needs a timeline: {{tags, cap}}")
+        return None
+    if not isinstance(raw, dict):
+        errors.add(f"{where}: timeline must be a mapping with tags and cap")
+        return None
+    if "record" not in sections:
+        errors.add(f"{where}: timeline needs 'record' in sections")
+    tags = raw.get("tags")
+    if not isinstance(tags, list) or not tags:
+        errors.add(f"{where}: timeline.tags must be non-empty")
+        tags = []
+    for t in tags:
+        if t not in TIMELINE_TAGS:
+            errors.add(f"{where}: unknown timeline tag '{t}' (timeline tags: {', '.join(TIMELINE_TAGS)})")
+    cap = raw.get("cap")
+    if not isinstance(cap, int) or isinstance(cap, bool) or cap < 1:
+        errors.add(f"{where}: timeline.cap must be a positive integer")
+        cap = 1
+    return TimelineSpec(tuple(str(t) for t in tags), cap)
+
+
 def load_profile(path: Path, content: Content) -> Profile:
     errors = _Errors()
     raw = _read(path)
@@ -246,10 +272,11 @@ def load_profile(path: Path, content: Content) -> Profile:
     n_projects = sum(1 for p in content.projects if p.id in included)
     if caps.projects is not None and n_projects > caps.projects:
         errors.add(f"{where}: projects include {n_projects} ids but the cap is {caps.projects}")
+    timeline = _timeline_spec(raw.get("timeline"), where, sections, errors)
     errors.raise_if_any()
     return Profile(name, summary, bool(raw.get("clearance_line", False)), str(raw.get("email", "auto")),
                    page_limit, sections, tags, caps,
-                   include, exclude, tuple(require))
+                   include, exclude, tuple(require), timeline)
 
 
 def load_config(path: Path) -> Config:

@@ -34,9 +34,19 @@ def tex(s: str) -> str:
     return out.replace("\x00", r"\textbackslash{}")
 
 
+def tex_url(s: str) -> str:
+    """A link target for \\href inside another macro's argument: hyperref takes
+    \\# and \\% there and restores them. The loader refuses braces, backslashes
+    and spaces in timeline links."""
+    return str(s).replace("%", r"\%").replace("#", r"\#")
+
+
 def fmt_date(s: str) -> str:
+    """"YYYY-MM" as "Oct. 2020"; "YYYY" (a year-only timeline date) as itself."""
     if s == "present":
         return "Present"
+    if "-" not in s:
+        return str(int(s))
     year, month = (int(x) for x in s.split("-"))
     name = date(year, month, 1).strftime("%b")
     return f"{name} {year}" if name == "May" else f"{name}. {year}"
@@ -53,6 +63,7 @@ def _env(template_dir: Path) -> Environment:
     )
     env.filters["tex"] = tex
     env.filters["date"] = fmt_date
+    env.filters["url"] = tex_url
     return env
 
 

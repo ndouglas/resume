@@ -24,7 +24,7 @@ def test_commercial_profile_hides_clearance_and_distillation():
 def test_commercial_profile_selects_sugarscape_in_place_of_longtable():
     ids = {p.id for p in _sel("commercial-senior-swe").projects}
     assert ids == {
-        "goldentooth", "hornvale", "bitwit", "wiz6", "blackpool", "sugarscape",
+        "goldentooth", "hornvale", "greenstone", "wiz6", "blackpool", "sugarscape",
     }
 
 

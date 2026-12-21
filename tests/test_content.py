@@ -60,7 +60,7 @@ def test_summary_variants_exist_and_are_assigned():
 def test_projects_reframed():
     content = load_content(ROOT / "content")
     ids = {p.id for p in content.projects}
-    assert {"goldentooth", "hornvale", "wiz6", "bitwit", "blackpool", "longtable", "greenstone", "clork", "whispers", "distillation"} <= ids
+    assert {"goldentooth", "hornvale", "wiz6", "blackpool", "longtable", "greenstone", "clork", "whispers", "distillation"} <= ids
     gold = next(p for p in content.projects if p.id == "goldentooth")
     assert "TLA" not in gold.text and "TLA+" not in gold.stack
     note = content.project_notes[0]

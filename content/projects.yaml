@@ -39,17 +39,6 @@ projects:
     tags: [typescript, research, backend]
     weight: 3
     evidence: ~/Projects/ndouglas/wiz6
-  - id: bitwit
-    name: Bitwit
-    emoji: "📚"
-    url: https://bit-wit.com/
-    text: >-
-      Spaced repetition platform for CS education with time-based grading
-      and parameterized card generation
-    stack: [TypeScript, AWS Lambda, DynamoDB]
-    tags: [typescript, serverless, backend]
-    weight: 3
-    evidence: https://bit-wit.com/
   - id: blackpool
     name: Blackpool
     emoji: "💻"

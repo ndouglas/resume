@@ -19,7 +19,7 @@ from tunable.loader import ContentError, load_config, load_content, load_profile
 from tunable.model import Content
 from tunable.sensitivity import violations
 
-PDF_URL = "https://ndouglas.github.io/resume/resume.pdf"
+PDF_URL = "https://resume.bottomuplabs.ai/resume.pdf"
 TRAITS = {"split", "trace", "pierce", "noFalloff", "security", "pin", "cache", "heavy", "homing", "matrix"}
 BONUSES = {"copiesInherit", "shatter", "autoTarget", "evenSplit", "cacheAlways", "traceArea"}
 ENEMY_IDS = {"request", "flaky", "silent", "credential", "idle", "deadlock", "dependency", "skipped", "module"}
